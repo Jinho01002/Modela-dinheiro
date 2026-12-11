@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Modelação Financeira</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#14213d;--mut:#5b6678;--line:#d5dbe3;--acc:#0b6e5c;--acc2:#e8f3f0;--neg:#b3261e;--cell:#fffbe6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--panel:#18202b;--ink:#e6ebf2;--mut:#9aa6b8;--line:#2d3848;--acc:#4cc9ac;--acc2:#16312d;--neg:#ff8a80;--cell:#2a2a17;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:1040px;margin:auto}
+h1{font:700 1.9rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+header p{margin:0;color:var(--mut);max-width:62ch}
+nav{max-width:1040px;margin:16px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button{font:inherit;background:none;border:1px solid transparent;border-bottom:none;padding:9px 14px;cursor:pointer;color:var(--mut);border-radius:6px 6px 0 0}
+nav button[aria-selected=true]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:600;margin-bottom:-1px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:20px}
+section{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:22px}
+section.on{display:block}
+h2{font:700 1.3rem Georgia,serif;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:var(--mut);margin-bottom:10px}
+input[type=number]{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);background:var(--cell);color:var(--ink);border-radius:4px;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-left:4px solid var(--acc);padding:8px 12px;border-radius:4px;background:var(--acc2)}
+.kpi small{display:block;color:var(--mut);font-size:.8rem}
+.kpi b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:right}
+th{background:var(--acc2);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.tw{max-height:280px;overflow:auto;margin-top:14px}
+td input{width:100%;min-width:90px;font:inherit;border:0;background:var(--cell);color:var(--ink);text-align:right;padding:2px 4px;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-size:11px}
+.btn{font:inherit;padding:6px 12px;border:1px solid var(--acc);background:none;color:var(--acc);border-radius:4px;cursor:pointer;margin:6px 6px 0 0}
+.btn:hover{background:var(--acc2)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;max-width:70ch}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:.85rem}
+code{background:var(--acc2);padding:1px 6px;border-radius:3px;font-size:.88rem}
+.chal{margin-top:18px;border:1px dashed var(--acc);border-radius:6px;padding:12px 14px}
+.chal p{margin:6px 0}.chal input{max-width:180px;display:inline-block;margin:0 6px 0 0}
+.fb{margin-top:8px;font-weight:600}.fb.ok{color:var(--acc)}.fb.bad{color:var(--neg)}
+.teach{display:none;margin-top:18px;border-left:4px solid #d9822b;background:var(--acc2);padding:10px 16px;border-radius:4px}
+body.prof .teach{display:block}.teach h3{margin:0 0 6px;font-size:1rem}.teach ul{margin:0;padding-left:18px}.teach li{margin-bottom:5px}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#sc-t span{color:var(--mut);margin-left:8px;font-size:.9rem}
+.bar{flex:1;min-width:140px;height:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+select{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);background:var(--cell);color:var(--ink);border-radius:4px;margin-top:3px}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.lv i{font-style:normal;font-size:.8rem;margin-left:4px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{nav,.btn{display:none}section{display:block;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Laboratório de Modelação Financeira</h1>
+<p>Altera os valores nas células amarelas e observa como o modelo reage. Cada separador tem uma pergunta para discutir, a matemática por trás, o equivalente na folha de cálculo e desafios com pontos e correção automática.</p>
+<p style="font-size:.85rem;margin-top:6px">Matemática no ensino secundário · Tecnologias Digitais, Mestrado em Ensino da Matemática</p>
+<button class="btn" id="mode" aria-pressed="false">Ativar modo professor</button>
+<div class="score"><div id="sc-t" role="status"></div><div class="bar"><i id="sc-b"></i></div><button class="btn" id="sc-r">Reiniciar pontos</button></div>
+<details style="border:0;margin-top:6px;padding-top:0"><summary>Como ganho pontos?</summary><p>Cada separador tem três níveis: Fácil (10 pontos), Médio (20) e Difícil (30), com 3 rondas por nível. Se acertas à primeira, ganhas os pontos todos; à segunda, metade; à terceira ou mais, um quarto. Ver a resposta não dá pontos. Os pontos ficam guardados neste navegador.</p></details>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main id="main">
+
+<section id="s-tvm">
+<h2>Valor do dinheiro no tempo</h2>
+<p class="lead">Compara juro simples e juro composto e vê o efeito de poupar todos os anos.</p>
+<div class="grid"><div>
+<label>Capital inicial (€)<input type="number" id="t-c" value="5000"></label>
+<label>Taxa de juro anual (%)<input type="number" id="t-r" value="4" step="0.1"></label>
+<label>Duração (anos)<input type="number" id="t-n" value="20" min="1" max="60"></label>
+<label>Capitalizações por ano<input type="number" id="t-m" value="12" min="1" max="365"></label>
+<label>Entrada anual adicional (€)<input type="number" id="t-p" value="600"></label>
+</div><div>
+<div class="kpis" id="t-k"></div><div id="t-ch"></div><div class="tw"><table id="t-tb"></table></div>
+</div></div>
+<details><summary>Pergunta para a turma</summary><p>Com 5 000 € a 4 %, em quantos anos o capital duplica? Testa a regra dos 72 (72 ÷ taxa) e depois altera a frequência de capitalização. Porque é que a diferença é tão pequena?</p></details>
+</section>
+
+<section id="s-tax">
+<h2>Taxas e percentagens</h2>
+<p class="lead">Porque é que a taxa anunciada nem sempre é a que realmente ganhas? E porque é que subir e descer a mesma percentagem não te devolve ao valor inicial?</p>
+<div class="grid"><div>
+<label>Taxa nominal anual (%)<input type="number" id="x-i" value="6" step="0.1"></label>
+<label>Variação percentual x (%)<input type="number" id="x-x" value="20" step="1"></label>
+<label>Valor inicial (€)<input type="number" id="x-v" value="100"></label>
+</div><div>
+<div class="kpis" id="x-k"></div><div id="x-ch"></div><div class="tw"><table id="x-tb"></table></div>
+</div></div>
+<details><summary>Pergunta para a turma</summary><p>Um artigo custa 100 € e sobe 20 %. Se depois descer 20 %, volta a custar 100 €? Prevê, depois testa. Quanto ganhas a mais se o banco capitalizar os juros todos os dias em vez de uma vez por ano?</p></details>
+</section>
+
+<section id="s-loan">
+<h2>Empréstimo e mapa de amortização</h2>
+<p class="lead">Prestações constantes: vê como o peso dos juros diminui e o do capital aumenta.</p>
+<p class="lead"><b>Situação:</b> a Marta tem este empréstimo e, ao fim de alguns anos, recebe uma herança. Compensa abater parte da dívida? Deve reduzir o prazo ou a prestação? E se o banco cobrar comissão?</p>
+<div class="grid"><div>
+<label>Montante (€)<input type="number" id="l-c" value="150000"></label>
+<label>Taxa anual nominal (%)<input type="number" id="l-r" value="3.5" step="0.05"></label>
+<label>Prazo (anos)<input type="number" id="l-n" value="30" min="1" max="50"></label>
+<label>Amortização antecipada (€)<input type="number" id="l-a" value="20000"></label>
+<label>Ano em que amortiza<input type="number" id="l-y" value="5" min="1"></label>
+<label>Comissão de reembolso (%)<input type="number" id="l-f" value="0" step="0.1"></label>
+<label>O que reduz?<select id="l-o"><option value="prazo">O prazo</option><option value="prestacao">A prestação</option></select></label>
+</div><div>
+<div class="kpis" id="l-k"></div><h3 style="margin:14px 0 6px;font-size:1rem">Se amortizar antecipadamente</h3><div class="kpis" id="l-k2"></div><div id="l-ch"></div><div class="tw"><table id="l-tb"></table></div>
+</div></div>
+<details><summary>Pergunta para a turma</summary><p>Reduz o prazo de 30 para 20 anos. Quanto sobe a prestação mensal e quanto se poupa em juros? Vale a pena?</p></details>
+</section>
+
+<section id="s-inf">
+<h2>Impostos e inflação</h2>
+<p class="lead">Quanto custa um artigo com IVA? E quanto vale o teu dinheiro daqui a alguns anos, com preços a subir? Compara um dinheiro parado com um depósito a prazo.</p>
+<div class="grid"><div>
+<label>Preço sem IVA (€)<input type="number" id="i-p" value="80"></label>
+<label>Taxa de IVA (%)<input type="number" id="i-t" value="23" step="1"></label>
+<label>Valor que tens hoje (€)<input type="number" id="i-v" value="1000"></label>
+<label>Taxa de inflação anual (%)<input type="number" id="i-i" value="3" step="0.1"></label>
+<label>Taxa de juro do depósito (%)<input type="number" id="i-r" value="2" step="0.1"></label>
+<label>Duração (anos)<input type="number" id="i-n" value="10" min="1" max="40"></label>
+</div><div>
+<div class="kpis" id="i-k"></div><div id="i-ch"></div><div class="tw"><table id="i-tb"></table></div>
+</div></div>
+<details><summary>Pergunta para a turma</summary><p>Se a inflação for de 3 % e o depósito render 2 %, ganhas ou perdes poder de compra? Que taxa de juro era preciso para o valor real não diminuir? Compara o preço com IVA a 6 %, 13 % e 23 %.</p></details>
+</section>
+</main>
+<footer>Ferramenta didática. Os resultados são simplificações e não constituem aconselhamento financeiro.</footer>
+
+<script>
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const eur=x=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
+const eur2=x=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'}).format(x);
+const pct=x=>new Intl.NumberFormat('pt-PT',{style:'percent',minimumFractionDigits:2}).format(x);
+const kpis=(id,a)=>$(id).innerHTML=a.map(([l,v,neg])=>`<div class="kpi"><small>${l}</small><b class="${neg?'neg':''}">${v}</b></div>`).join('');
+const table=(id,head,rows)=>$(id).innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* gráfico de linhas simples em SVG */
+function lines(id,series,xs,fmt=eur,opts={}){
+  const W=640,H=250,L=62,R=12,T=14,B=28;
+  const all=series.flatMap(s=>s.v), mn=opts.zoom?Math.min(...all):Math.min(0,...all), mx=opts.zoom?Math.max(...all):(Math.max(0,...all)||1);
+  const X=i=>L+(xs.length>1?i/(xs.length-1):0)*(W-L-R), Y=v=>T+(1-(v-mn)/(mx-mn||1))*(H-T-B);
+  let g='';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  const step=Math.ceil(xs.length/8);
+  xs.forEach((x,i)=>{if(i%step===0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${x}</text>`});
+  series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-dasharray="${s.d||''}" points="${s.v.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`});
+  const leg=series.map((s,i)=>`<text x="${L+10+i*170}" y="${T+4}" style="fill:${s.c};font-weight:600">${s.n}</text>`).join('');
+  $(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.alt||'Gráfico'}">${g}${leg}</svg>`;
+}
+const C1='#0b6e5c',C2='#d9822b',C3='#3b5bdb';
+
+/* 1. Valor do dinheiro no tempo */
+function tvm(){
+  const c=num('t-c'),r=num('t-r')/100,n=Math.max(1,Math.round(num('t-n'))),m=Math.max(1,Math.round(num('t-m'))),p=num('t-p');
+  const re=Math.pow(1+r/m,m)-1; let bal=c,rows=[],vb=[c],vs=[c],dep=c;
+  for(let y=1;y<=n;y++){bal=bal*(1+re)+p*(1+re/2);dep+=p;const simple=c*(1+r*y)+p*y;vb.push(bal);vs.push(simple);rows.push([y,eur(c*Math.pow(1+re,y)),eur(simple),eur(bal)])}
+  kpis('t-k',[['Valor final',eur(bal)],['Total entregue',eur(dep)],['Juros ganhos',eur(bal-dep)],['Taxa efetiva anual',pct(re)]]);
+  lines('t-ch',[{n:'Composto + entradas',v:vb,c:C1},{n:'Juro simples + entradas',v:vs,c:C2,d:'5 4'}],vb.map((_,i)=>i),eur,{alt:'Evolução do capital ao longo dos anos'});
+  table('t-tb',['Ano','Só capital (composto)','Juro simples + entradas','Composto + entradas'],rows);
+}
+
+/* 2. Taxas e percentagens */
+function tax(){
+  const i=num('x-i')/100,x=num('x-x')/100,V=num('x-v');
+  const tae=m=>Math.pow(1+i/m,m)-1,cont=Math.exp(i)-1,fim=V*(1+x)*(1-x);
+  kpis('x-k',[['Taxa efetiva (12 capitalizações)',pct(tae(12))],['Capitalização contínua (e^i − 1)',pct(cont)],['Preço após +'+num('x-x')+' % e −'+num('x-x')+' %',eur2(fim),fim<V],['Fator multiplicativo',((1+x)*(1-x)).toFixed(4).replace('.',',')]]);
+  const ms=[];for(let m=1;m<=52;m++)ms.push(m);
+  lines('x-ch',[{n:'Taxa efetiva anual',v:ms.map(tae),c:C1},{n:'e^i − 1',v:ms.map(()=>cont),c:C2,d:'5 4'}],ms,pct,{zoom:1,alt:'Taxa efetiva anual em função do número de capitalizações por ano'});
+  table('x-tb',['Capitalizações por ano','Taxa efetiva anual'],[1,2,4,12,52,365].map(m=>[m,pct(tae(m))]).concat([['Contínua',pct(cont)]]));
+}
+
+/* 3. Empréstimo */
+function loan(){
+  const c=num('l-c'),r=num('l-r')/100/12,Ny=Math.max(1,Math.round(num('l-n'))),N=Ny*12;
+  const pmf=(S,n)=>r===0?S/n:S*r/(1-Math.pow(1+r,-n)),pm=pmf(c,N);
+  const ya=Ny>1?Math.min(Math.max(1,Math.round(num('l-y'))),Ny-1):0,k=ya*12;
+  let s=c,ti=0,rows=[],sv=[c],yi=0,yp=0,sk=c,tik=0;
+  for(let m=1;m<=N;m++){const j=s*r,a=pm-j;s-=a;ti+=j;yi+=j;yp+=a;if(m===k){sk=Math.max(s,0);tik=ti}if(m%12===0){rows.push([m/12,eur(yi),eur(yp),eur(Math.max(s,0))]);sv.push(Math.max(s,0));yi=yp=0}}
+  kpis('l-k',[['Prestação mensal',eur2(pm)],['Total de juros',eur(ti)],['Total pago',eur(pm*N)],['Juros / capital',pct(ti/c)]]);
+  let series=[{n:'Sem amortização',v:sv,c:C1}];
+  if(ya){
+    const a=Math.min(Math.max(num('l-a'),0),sk),S2=sk-a,com=a*num('l-f')/100,opt=$('l-o').value,P2=opt==='prazo'?pm:pmf(S2,N-k);
+    let b=S2,n2=0,j2=0;const arr=[];
+    while(b>0.005&&n2<N){const j=b*r,pay=Math.min(P2,b+j);j2+=j;b=b+j-pay;n2++;if(n2%12===0||b<=0.005)arr.push(Math.max(b,0))}
+    const sv2=sv.slice(0,ya);sv2.push(S2);arr.forEach(x=>sv2.push(x));while(sv2.length<=Ny)sv2.push(0);
+    series.push({n:'Com amortização',v:sv2.slice(0,Ny+1),c:C2});
+    const jt=tik+j2,pou=ti-jt-com,t2=k+n2;
+    const kk=opt==='prazo'?[['Novo prazo total',Math.floor(t2/12)+' anos e '+(t2%12)+' meses'],['Meses poupados',String(N-t2)]]:[['Nova prestação',eur2(P2)],['Prestação poupada por mês',eur2(pm-P2)]];
+    kpis('l-k2',[['Valor amortizado',eur(a)],['Comissão paga',eur2(com)],...kk,['Juros totais com amortização',eur(jt)],['Poupança líquida em juros',eur(pou),pou<0]]);
+  }else $('l-k2').innerHTML='';
+  lines('l-ch',series,sv.map((_,i)=>i),eur,{alt:'Capital em dívida ao longo do tempo, com e sem amortização antecipada'});
+  table('l-tb',['Ano','Juros pagos','Capital amortizado','Dívida no fim do ano'],rows);
+}
+$('l-o').onchange=loan;
+
+/* 4. Impostos e inflação */
+function inf(){
+  const p=num('i-p'),t=num('i-t')/100,V=num('i-v'),i=num('i-i')/100,r=num('i-r')/100,n=Math.max(1,Math.round(num('i-n')));
+  const real=(1+r)/(1+i)-1,nom=[V],par=[V],rl=[V],rows=[];
+  for(let y=1;y<=n;y++){nom.push(V*Math.pow(1+r,y));par.push(V/Math.pow(1+i,y));rl.push(V*Math.pow(1+r,y)/Math.pow(1+i,y));rows.push([y,eur(V*Math.pow(1+i,y)),eur(par[y]),eur(nom[y]),eur(rl[y])])}
+  kpis('i-k',[['Preço com IVA',eur2(p*(1+t))],['IVA pago',eur2(p*t)],['Preço de um cabaz de '+eur(V)+' daqui a '+n+' anos',eur(V*Math.pow(1+i,n))],['Poder de compra do dinheiro parado',eur(par[n]),par[n]<V],['Taxa de juro real',pct(real),real<0]]);
+  lines('i-ch',[{n:'Depósito (valor nominal)',v:nom,c:C1},{n:'Depósito (poder de compra)',v:rl,c:C3},{n:'Dinheiro parado',v:par,c:C2,d:'5 4'}],nom.map((_,y)=>y),eur,{alt:'Valor do dinheiro ao longo dos anos com inflação'});
+  table('i-tb',['Ano','Preço do cabaz','Dinheiro parado (poder de compra)','Depósito (nominal)','Depósito (poder de compra)'],rows);
+}
+
+/* componente pedagógica */
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const MODS={
+'s-tvm':{
+ math:'Juro composto: C<sub>n</sub> = C<sub>0</sub> × (1 + i)<sup>n</sup>, uma progressão geométrica de razão 1 + i (função exponencial). Juro simples: C<sub>n</sub> = C<sub>0</sub> × (1 + n × i), uma progressão aritmética (função afim). Usa i em forma decimal: 4 % = 0,04.',
+ sheet:'=VF(taxa; n; 0; -capital)',
+ teach:['Objetivos: distinguir crescimento linear de exponencial; ligar juro composto a progressões geométricas e à função exponencial; interpretar taxa nominal e taxa efetiva.','Tarefa: pedir uma previsão em papel (“quanto terás em 20 anos?”) antes de simular; comparar com a tabela e discutir o desvio.','Erros comuns: usar 4 em vez de 0,04; somar juros em vez de multiplicar por 1 + i; ignorar o período de capitalização.','Reflexão (TPACK): o que a simulação mostra que o papel não mostra? O que se perde se o aluno só “arrasta” valores sem justificar?'],
+ ch:[()=>{const c=rnd(2,10)*500,i=rnd(2,6),n=rnd(3,10);return{q:`Depositas ${c} € a ${i} % ao ano em juro simples. Quanto terás ao fim de ${n} anos?`,a:c*(1+i*n/100),t:.5,u:'€'}},()=>{const c=rnd(2,10)*500,i=rnd(2,6),n=rnd(3,10);return{q:`Depositas ${c} € a ${i} % ao ano (juro composto, capitalização anual). Quanto terás ao fim de ${n} anos?`,a:c*Math.pow(1+i/100,n),t:1,u:'€'}},()=>{const i=[3,4,5,6,8,9,12][rnd(0,6)];let n=0,k=1;while(k<2){k*=1+i/100;n++}return{q:`Um capital cresce a ${i} % ao ano em juro composto. Ao fim de quantos anos inteiros o capital fica pelo menos duplicado?`,a:n,t:.001,u:'anos'}}]},
+'s-tax':{
+ math:'Taxa efetiva: i<sub>ef</sub> = (1 + i/m)<sup>m</sup> − 1, com m capitalizações por ano. Quando m cresce, (1 + i/m)<sup>m</sup> tende para e<sup>i</sup>. Variações percentuais sucessivas multiplicam-se: subir x % e descer x % dá o fator (1 + x)(1 − x) = 1 − x², por isso o valor final fica abaixo do inicial.',
+ sheet:'=(1+taxa/m)^m-1   ·   =EXP(taxa)-1',
+ teach:['Objetivos: ver a variação percentual como um fator multiplicativo; distinguir taxa nominal de taxa efetiva; ligar a capitalização ao número e como limite.','Tarefa: pedir a previsão do preço final em “sobe 20 %, desce 20 %” e só depois testar; generalizar para x qualquer.','Erros comuns: somar percentagens em vez de multiplicar fatores; calcular a descida sobre o valor inicial em vez do valor já alterado.','Reflexão: a tecnologia mostra a convergência para e<sup>i</sup>, mas não a demonstra. Como articular simulação e demonstração?'],
+ ch:[()=>{const V=rnd(4,20)*10,x=rnd(5,40);return{q:`Um artigo custa ${V} € e sobe ${x} %. Qual é o novo preço?`,a:V*(1+x/100),t:.05,u:'€'}},()=>{const V=rnd(2,10)*50,x=rnd(5,30);return{q:`Um artigo custa ${V} € e sobe ${x} %. Depois desce ${x} %. Qual é o preço final?`,a:V*(1+x/100)*(1-x/100),t:.05,u:'€'}},()=>{const i=rnd(3,12);return{q:`Taxa nominal de ${i} % ao ano com capitalização mensal. Qual é a taxa efetiva anual, em % e arredondada às centésimas?`,a:(Math.pow(1+i/1200,12)-1)*100,t:.02,u:'%'}}]},
+'s-loan':{
+ math:'Prestação constante: P = C × i / (1 − (1+i)<sup>−N</sup>), com i a taxa por período (anual ÷ 12) e N o número de prestações. O saldo segue a recorrência S<sub>k+1</sub> = S<sub>k</sub> × (1+i) − P, com S<sub>0</sub> = C. Se amortizares A de uma vez, o saldo passa a S − A: mantendo a prestação, o prazo diminui; mantendo o prazo, a prestação desce.',
+ sheet:'=PGTO(taxa/12; anos*12; -montante)',
+ teach:['Objetivos: modelar uma situação com uma sucessão definida por recorrência; perceber que a prestação é constante mas a divisão juros/capital muda.','Tarefa: comparar dois prazos e explicar, com a tabela, porque se paga mais juros no prazo longo.','Erros comuns: calcular juros como montante × taxa × anos; esquecer que o saldo diminui a cada prestação.','Tarefa de amortização: pedir que decidam entre reduzir o prazo ou a prestação e justifiquem com os juros totais; discutir o efeito da comissão de reembolso.','Reflexão: uma folha de cálculo ou este simulador? Que conhecimento matemático cada um exige do aluno?'],
+ ch:[()=>{const c=rnd(5,20)*1000,i=rnd(2,6);return{q:`Empréstimo de ${c} € a ${i} % ao ano (taxa mensal = ${i} % ÷ 12). Quanto pagas de juros no primeiro mês?`,a:c*i/1200,t:.02,u:'€'}},()=>{const c=rnd(5,20)*1000,i=rnd(2,6),n=rnd(2,5),r=i/1200,N=n*12;return{q:`Empréstimo de ${c} € a ${i} % ao ano, pago em ${n} anos com prestações mensais (taxa mensal = ${i} % ÷ 12). Qual é a prestação mensal?`,a:c*r/(1-Math.pow(1+r,-N)),t:1,u:'€'}},()=>{const c=rnd(5,20)*1000,i=rnd(2,6),n=rnd(2,5),r=i/1200,N=n*12;return{q:`Empréstimo de ${c} € a ${i} % ao ano, pago em ${n} anos com prestações mensais. Qual é o total de juros pagos até ao fim?`,a:c*r/(1-Math.pow(1+r,-N))*N-c,t:1.5,u:'€'}}]},
+'s-inf':{
+ math:'Preço com IVA = preço × (1 + taxa de IVA). Com inflação i, um preço P passa a P × (1 + i)<sup>n</sup> ao fim de n anos e o mesmo dinheiro passa a comprar 1/(1 + i)<sup>n</sup> do que comprava (uma progressão geométrica de razão 1/(1 + i)). A taxa de juro real é (1 + r)/(1 + i) − 1.',
+ sheet:'=preço*(1+IVA)   ·   =valor/(1+inflação)^n',
+ teach:['Objetivos: calcular IVA e variações percentuais; interpretar a inflação como crescimento exponencial dos preços; distinguir valor nominal de poder de compra.','Tarefa: pedir uma estimativa (“1 000 € parados durante 10 anos compram o mesmo?”) e só depois simular; variar a taxa do depósito até o poder de compra não diminuir.','Erros comuns: calcular o preço sem IVA subtraindo a percentagem (P − 23 %) em vez de dividir por 1,23; somar a inflação de cada ano em vez de multiplicar fatores.','Reflexão: o que ganha o aluno ao ver preços reais (IVA, IPC) num simulador? Que dados reais se podem usar para atualizar a tarefa?'],
+ ch:[()=>{const p=rnd(10,200),t=[6,13,23][rnd(0,2)];return{q:`Um artigo custa ${p} € sem IVA e a taxa de IVA é ${t} %. Qual é o preço com IVA?`,a:p*(1+t/100),t:.01,u:'€'}},()=>{const P=rnd(50,500),t=[6,13,23][rnd(0,2)];return{q:`Um artigo custa ${P} € com IVA à taxa de ${t} %. Qual é o preço sem IVA?`,a:P/(1+t/100),t:.02,u:'€'}},()=>{const V=rnd(2,10)*500,i=rnd(2,6),n=rnd(3,10);return{q:`Tens ${V} € guardados em casa. Com inflação de ${i} % ao ano, quanto valerá esse dinheiro, em poder de compra de hoje, daqui a ${n} anos?`,a:V/Math.pow(1+i/100,n),t:1,u:'€'}}]}};
+const PTS=[10,20,30],NIV=['Fácil','Médio','Difícil'],RONDAS=3;
+const MAX=Object.keys(MODS).length*RONDAS*PTS.reduce((a,b)=>a+b,0);
+let P={};try{P=JSON.parse(localStorage.getItem('mf-pontos'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mf-pontos',JSON.stringify(P))}catch(e){}};
+const got=(id,l)=>(P[id]&&P[id][l])||{n:0,p:0};
+function score(){
+  let t=0;for(const id in P)for(const l in P[id])t+=P[id][l].p;
+  const f=t/MAX,tit=f>=1?'Mestre da Modelação':f>=.75?'Especialista':f>=.5?'Analista':f>=.25?'Explorador':'Aprendiz';
+  $('sc-t').innerHTML=`<b>${t} / ${MAX} pontos</b> <span>Nível: ${tit}</span>`;
+  $('sc-b').style.width=(f*100)+'%';
+  document.querySelectorAll('.lv').forEach(b=>{const g=got(b.dataset.m,b.dataset.l);b.querySelector('i').textContent=g.n>=RONDAS?'✓':g.n+'/'+RONDAS});
+}
+Object.entries(MODS).forEach(([id,m])=>{
+  const s=$(id);
+  s.insertAdjacentHTML('beforeend',`<details><summary>A matemática por trás</summary><p>${m.math}</p><p><b>Na folha de cálculo:</b> <code>${m.sheet}</code></p></details>
+<div class="chal"><b>Desafios</b><div>${NIV.map((n,l)=>`<button class="btn lv" data-m="${id}" data-l="${l}" aria-pressed="${l===0}">${n}, ${PTS[l]} pontos <i></i></button>`).join('')}</div><p class="q"></p><input type="number" step="any" aria-label="A tua resposta"><button class="btn v">Verificar</button><button class="btn r">Ver resposta</button><button class="btn n">Novo desafio</button><div class="fb" role="status"></div></div>
+<div class="teach"><h3>Notas para o professor</h3><ul>${m.teach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+  const $q=k=>s.querySelector('.chal '+k);let cur,lvl=0,tries=0,fechado=false;
+  const fb=(t,c)=>{const f=$q('.fb');f.textContent=t;f.className='fb '+c};
+  const novo=()=>{cur=m.ch[lvl]();tries=0;fechado=false;$q('.q').textContent=cur.q;$q('input').value='';fb('','')};
+  s.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;s.querySelectorAll('.lv').forEach(x=>x.setAttribute('aria-pressed',x===b));novo()});
+  $q('.v').onclick=()=>{
+    if(fechado){fb('Esta ronda terminou. Carrega em “Novo desafio”.','');return}
+    const x=parseFloat($q('input').value);if(isNaN(x)){fb('Escreve um número.','bad');return}
+    if(Math.abs(x-cur.a)<=cur.t){
+      fechado=true;const g=got(id,lvl);let ganho=0;
+      if(g.n<RONDAS){ganho=Math.round(PTS[lvl]*[1,.5,.25][Math.min(tries,2)]);P[id]=P[id]||{};P[id][lvl]={n:g.n+1,p:g.p+ganho};save()}
+      fb(ganho?`Correto! +${ganho} pontos.`:'Correto! Este nível já está concluído, esta ronda é só treino.','ok');score();
+    }else{tries++;fb(`Ainda não (tentativa ${tries}). Revê “A matemática por trás”. Cada erro reduz os pontos.`,'bad')}};
+  $q('.r').onclick=()=>{if(fechado)return;fechado=true;fb('Resposta: '+cur.a.toLocaleString('pt-PT',{maximumFractionDigits:2})+' '+cur.u+'. Sem pontos nesta ronda. Carrega em “Novo desafio”.','')};
+  $q('.n').onclick=novo;novo();
+});
+$('sc-r').onclick=()=>{if(confirm('Apagar todos os pontos guardados neste navegador?')){P={};save();score()}};
+score();
+$('main').insertAdjacentHTML('afterbegin',`<div class="teach" style="margin:0 0 16px"><h3>Notas gerais para o professor</h3><ul><li>Sequência sugerida: prever, simular, explicar, generalizar. A previsão deve ser registada antes de usar a aplicação.</li><li>Todos os modelos são simplificações (taxa constante, sem inflação, sem impostos). Discutir a diferença entre modelo e realidade faz parte da tarefa.</li><li>Os modelos financeiros constam das Aprendizagens Essenciais de MACS (10.º ano) e de Matemática A (11.º ano); confirmar o detalhe nos documentos em vigor. As ligações naturais são sucessões, funções exponenciais, taxas e variações percentuais, impostos e inflação.</li><li>Pontos para análise crítica na disciplina: nível de integração da tecnologia (SAMR), TPACK e o papel da folha de cálculo como alternativa a esta ferramenta.</li></ul></div>`);
+$('mode').onclick=function(){const on=document.body.classList.toggle('prof');this.setAttribute('aria-pressed',on);this.textContent=on?'Desativar modo professor':'Ativar modo professor'};
+
+/* separadores */
+const tabs=[['s-tvm','Valor no tempo',tvm],['s-tax','Taxas e percentagens',tax],['s-loan','Empréstimo',loan],['s-inf','Impostos e inflação',inf]];
+tabs.forEach(([id,name,fn],i)=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);
+  b.onclick=()=>{tabs.forEach(([s],j)=>{$(s).classList.toggle('on',j===i);$('tabs').children[j].setAttribute('aria-selected',j===i)});fn();location.hash=id};
+  $('tabs').appendChild(b);
+});
+document.querySelectorAll('.grid input[type=number]').forEach(i=>{if(!i.closest('#v-tb'))i.addEventListener('input',()=>{const k=i.closest('section').id;tabs.find(t=>t[0]===k)[2]()})});
+const start=Math.max(0,tabs.findIndex(t=>'#'+t[0]===location.hash));
+$('tabs').children[start].click();
+</script>
+</body>
+</html>
